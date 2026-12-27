@@ -165,3 +165,7 @@ def delete_note(note_id: int):
             notes_db.pop(i)
             return
     raise HTTPException(status_code=404, detail="Note not found")
+
+@app.get("/")
+def root():
+    return {"status": "ok", "docs": "/docs"}
